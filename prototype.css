@@ -1,0 +1,34 @@
+.prototype{overflow:hidden;background:#071423;max-width:none}
+.prototype header{display:none}
+.prototype main{height:100dvh;width:100%;min-height:0;display:grid;place-items:center;overflow:hidden;background:#071423}
+#prototype-stage{position:absolute;inset:50% auto auto 50%;isolation:isolate;overflow:hidden}
+#prototype-stage>svg{position:absolute;inset:0;margin:auto;overflow:hidden;outline:none}
+#prototype-stage svg{pointer-events:none;user-select:none}
+#prototype-stage .panel-stop{pointer-events:all}
+#prototype-stage .hit{fill:transparent;pointer-events:all;outline:none}
+#prototype-stage .hit:focus-visible{stroke:#ffda83;stroke-width:2px}
+#prototype-stage [inert] .hit,#prototype-stage [inert] .panel-stop{pointer-events:none}
+#prototype-stage .sheet{z-index:2}
+/* The viewport clips at main. Small dialogs and nested SVGs retain their own clips. */
+#prototype-stage,#prototype-stage>svg[data-section]{overflow:visible}
+#prototype-stage{--top:calc(-1 * var(--extra-y));--align:calc((var(--nav-height) - 60px) / 2)}
+[data-fit="stretch"],[data-fit="scenery"],[data-section="stone"] [data-layer="Arena"],
+[data-section="intro"] :is([data-layer="Rectangle 34630282"],[data-layer="Group 8"]>[data-layer^="Frame 14101389"]){
+ transform-origin:720px 405px;scale:var(--wide) var(--tall)
+}
+[data-fit="scenery"]{scale:var(--cover)}
+[data-fit="legend"]{translate:calc(-1 * var(--extra-x)) 0}
+[data-fit="feature"]{translate:var(--extra-x) calc(var(--nav-height) - 60px + var(--top))}
+[data-section="intro"] :is([data-layer="遮挡"],[data-layer="Lower fade"],[data-layer="Gallery / Caption shade"]){
+ transform-origin:720px 0;scale:var(--wide) 1
+}
+[data-section="intro"] :is([data-layer="遮挡"],[data-layer="Lower fade"],[data-layer="Gallery / Caption shade"]) rect{height:calc(200px + var(--extra-y))}
+
+/* The shared master has a 54px strip at 1440×810. Keep its original logo overhang. */
+[data-section] :is([data-layer="顶部导航栏"],[data-layer="Navigation"],[data-layer="Site navigation"],
+ [data-layer^="Go to "],[data-layer="Crest / Home"],[data-layer="Back to exhibition"]){translate:0 var(--top)}
+[data-section] [data-layer="Rectangle 31"]{transform-origin:720px 0;scale:var(--wide) 1}
+[data-section] :is([data-layer="Frame 53"],[data-layer="Frame 57"]){translate:0 var(--align)}
+[data-section] [data-layer="Frame 53"] rect{y:calc(-1 * var(--align));height:var(--nav-height)}
+[data-section] [data-layer="Rectangle 31"] rect,
+[data-section] :is([data-layer^="Go to "],[data-layer="Back to exhibition"])>.hit{height:var(--nav-height)}

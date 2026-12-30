@@ -1,0 +1,101 @@
+/* Authored Home controls. The carousel layout, motion and depth stay in style.css. */
+.home header{background:linear-gradient(105deg,#0a1a29,#1c3349 51%,#091a29);padding:0 4.16667%}
+.home .brand{filter:none;left:49.03%;width:18.667rem;top:.667rem}
+.home nav{width:38.46%;max-width:55.556rem;margin-right:calc((100% - min(100%,146.667rem))/2)}
+.home nav a{min-width:0;width:20%;padding:0;background:transparent url(assets/armory/nav.png) 0 0 / 500% 100% no-repeat}
+.home nav a:nth-child(2){background-position-x:25%}
+.home nav a:nth-child(3){background-position-x:50%}
+.home nav a:nth-child(4){background-position-x:75%}
+.home nav a:nth-child(5){background-position-x:100%}
+.home nav a:hover,.home nav a:focus-visible{background-color:#8c67dd45}
+.home .tools{gap:0;width:9.778rem;margin-left:calc((100% - min(100%,146.667rem))/2)}
+.home .tools button{width:50%;height:4.8rem;background:url(assets/armory/social.png) 0 center/200% auto no-repeat;border-radius:0}
+.home .tools button+button{background-position-x:100%}
+.home .tools button:hover,.home .heading button:hover{filter:brightness(1.32);transform:translateY(-.18rem)}
+.home .heading button{border:0;padding:.6rem 0;width:8.2rem}
+.home .stats i{background:transparent;width:4rem;flex-shrink:0}
+.home .bottom .dots a{width:2.29rem}
+.home .bottom .dots a:before{background:#d9d9d9;width:1.2rem;height:1.2rem}
+.home .bottom .dots .selected:before{background:#994e24;border:.2rem solid #ffdf85;transform:scale(1.28)}
+.home .medal{box-shadow:none}
+.home .medal:after{inset:3.86%;background:var(--disc) center/contain no-repeat;box-shadow:none}
+.home .medal:before{border:0;background:url(assets/armory/outline.png) center/contain no-repeat}
+@media (max-width:800px),(max-aspect-ratio:6/5){
+ .home header{padding:0 2%}
+ .home nav{width:100%;max-width:none;margin:0 auto}
+ .home nav a{background-size:500% auto}
+ .home nav .current{background-color:#6846ad}
+ .home .brand{width:13rem;top:0;left:50%}
+ .home .tools{margin:0;width:8rem}
+ .home .heading button{width:6rem}
+ .home .stats i{width:3.4rem}
+}
+#prototype-stage [data-layer="Weapon"]:hover image{filter:brightness(1.1)}
+/* A design unit is one Figma pixel at 1440 × 810. */
+dialog.armory{
+ margin:auto;inset:0;width:min(100vw,177.77778dvh);height:min(100dvh,56.25vw);
+ max-height:none;max-width:none;padding:0;border:0;border-radius:0;box-shadow:none;
+ background:transparent;overflow:visible;color:#fff9ed;font-family:Nunito,sans-serif;
+ font-size:min(.0694444444vw,.12345679dvh);font-weight:700;animation:none
+}
+.armory::backdrop{background:rgb(7 20 38 / 88%);backdrop-filter:none}
+.armory .panel{position:absolute;inset:42em 44em;background:#0b1c33;border:1em solid color-mix(in srgb,var(--accent) 36%,#0b1c33);border-radius:36em;overflow:hidden}
+.armory .panel:before,.armory .panel:after{content:"";position:absolute;left:47em;right:47em;height:1em;background:#bbcce138}
+.armory .panel:before{top:103em}
+.armory .panel:after{bottom:106em}
+.armory .eyebrow,.armory .copy-block,.armory .panel-button,.armory .result,.armory .studio,.armory .chart,.armory .signature{position:absolute}
+.armory .eyebrow{top:84em;left:94em;color:var(--accent)}
+.armory .eyebrow span,.armory .who{font-size:17em;white-space:pre}
+.armory .copy-block{top:210em;left:94em;width:332em}
+.armory .who,.armory .topic,.armory .signature,.armory .chart-state{color:var(--accent)}
+.armory h2{font:400 58em/1.08 Lilita,sans-serif;margin: .22em 0 0 -.035em;text-wrap:nowrap}
+.armory h2.long{font-size:48em}
+.armory .fact{position:absolute;top:144em;left:0;width:321em}
+.armory .fact+.fact{top:280em}
+.armory .topic{font-size:16em}
+.armory p{font-size:20em;font-weight:700;line-height:1.36;margin:.42em 0;color:inherit;min-height:0}
+.armory .studio{left:394em;top:80em;width:600em;height:600em}
+.armory .studio canvas{width:100%;height:100%;display:block;touch-action:manipulation}
+.armory .signature{left:454em;top:618em;width:480em;text-align:center;pointer-events:none}
+.armory .signature span{font:400 26em/1.14 Lilita,sans-serif}
+.armory .chart{top:170em;left:930em;width:460em;text-align:center}
+.armory .chart-state{font-size:16em;white-space:pre}
+.armory .chart svg{display:block;position:absolute;top:20em;width:460em;height:400em;overflow:visible}
+.armory .legend{position:absolute;top:411em;width:100%;color:#bbcce1}
+.armory .legend span{font-size:16em}
+.armory .result{left:94em;top:696em;font:inherit}
+.armory .result span{font:400 21em/1.16 Lilita,sans-serif}
+.armory .result span+span:before{content:"/";margin:0 1.2em}
+.armory[data-phase="upgraded"] .result{color:#ffcf6b}
+.armory .panel-button{font:inherit;top:680em;right:109em;display:flex;align-items:center;gap:15em}
+.armory button{display:grid;place-items:center;font:400 20em/1 Lilita,sans-serif;border-radius:99em;text-align:center;
+ color:#071426;background:#ffcf6b;width:11em;height:2.8em}
+.armory button[hidden],.armory .status[hidden]{display:none}
+.armory button:not(:disabled):hover{transform:translateY(-.1em);filter:brightness(1.09)}
+.armory button:focus-visible{outline:2px solid white;outline-offset:4px}
+.armory button[data-do="replay"]{background:var(--accent);width:7.25em}
+.armory button[data-do="reset"]{width:7.25em;background:#203754;color:#fff9ed}
+.armory .status{font:400 25em/2.2 Lilita;color:var(--accent);text-align:center;width:9em}
+.armory button[data-do="close"]{position:absolute;top:4em;left:72.11111em;width:2.66667em;height:2.66667em;font:700 18em/1 Nunito;background:#192f49;color:#fff9ed;border:1px solid #bbcce166;z-index:2}
+.armory .progress{position:absolute;height:3em;top:659em;left:92em;width:1256em;transform-origin:left;scale:var(--progress,0) 1;background:linear-gradient(90deg,transparent,var(--accent) 77%,white);opacity:0}
+.armory[data-phase="upgrading"] .progress{opacity:.85}
+@media (orientation:portrait) and (max-width:1000px){
+ dialog.armory{width:96vw;height:min(95dvh,207vw);font-size:calc(96vw / 460);background:#0b1c33;border:1px solid var(--accent);border-radius:24em;overflow:auto}
+ .armory .panel{display:none}
+ .armory .eyebrow{top:24em;left:20em}
+ .armory .eyebrow span{font-size:14em}
+ .armory button[data-do="close"]{left:auto;top:.7em;right:.8em;width:2.3em;height:2.3em}
+ .armory .copy-block{top:64em;left:20em;width:415em}
+ .armory h2,.armory h2.long{font-size:38em}
+ .armory .studio{width:282em;height:282em;top:120em;left:89em}
+ .armory .signature{top:370em;left:0;width:100%}
+ .armory .fact,.armory .fact+.fact{top:346em;width:201em}
+ .armory .fact+.fact{left:215em}
+ .armory p{font-size:16em}
+ .armory .chart{left:0;top:550em;transform-origin:top center;transform:scale(.74)}
+ .armory .chart text{font-size:18px}
+ .armory .panel-button{top:903em;right:0;width:100%;justify-content:center;padding:8em 10em 12em;z-index:1}
+ .armory .result{left:0;top:876em;width:100%;text-align:center}
+ .armory .result span{font-size:17em}
+ .armory .progress{display:none}
+}
